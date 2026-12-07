@@ -23,3 +23,6 @@ run
 
 # Files from Forge MDK
 forge*changelog.txt
+
+# Side
+src/main/java/net/minecraftforge/fml/relauncher/Side.java
