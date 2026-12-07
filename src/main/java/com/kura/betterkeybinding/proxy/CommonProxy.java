@@ -1,4 +1,4 @@
-package com.kura.keybinding.proxy;
+package com.kura.betterkeybinding.proxy;
 
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;

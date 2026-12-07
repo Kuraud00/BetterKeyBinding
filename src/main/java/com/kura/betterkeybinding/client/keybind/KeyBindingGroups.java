@@ -1,4 +1,4 @@
-package com.kura.keybinding.client.keybind;
+package com.kura.betterkeybinding.client.keybind;
 
 import java.util.ArrayList;
 import java.util.Comparator;

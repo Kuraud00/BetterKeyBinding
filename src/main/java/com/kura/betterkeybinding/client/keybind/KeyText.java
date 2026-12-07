@@ -1,4 +1,4 @@
-package com.kura.keybinding.client.keybind;
+package com.kura.betterkeybinding.client.keybind;
 
 import java.util.Locale;
 import net.minecraft.client.settings.GameSettings;

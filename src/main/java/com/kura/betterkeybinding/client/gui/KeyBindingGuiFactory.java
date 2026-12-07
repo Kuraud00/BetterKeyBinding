@@ -1,4 +1,4 @@
-package com.kura.keybinding.client.gui;
+package com.kura.betterkeybinding.client.gui;
 
 import java.util.Collections;
 import java.util.Set;

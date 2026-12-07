@@ -1,11 +1,11 @@
-package com.kura.keybinding.client.gui;
+package com.kura.betterkeybinding.client.gui;
 
-import com.kura.keybinding.client.keybind.BindingIndex;
-import com.kura.keybinding.client.keybind.FuzzyMatcher;
-import com.kura.keybinding.client.keybind.KeyBindingCategory;
-import com.kura.keybinding.client.keybind.KeyBindingGroups;
-import com.kura.keybinding.client.keybind.KeyBindingSource;
-import com.kura.keybinding.client.keybind.KeyText;
+import com.kura.betterkeybinding.client.keybind.BindingIndex;
+import com.kura.betterkeybinding.client.keybind.FuzzyMatcher;
+import com.kura.betterkeybinding.client.keybind.KeyBindingCategory;
+import com.kura.betterkeybinding.client.keybind.KeyBindingGroups;
+import com.kura.betterkeybinding.client.keybind.KeyBindingSource;
+import com.kura.betterkeybinding.client.keybind.KeyText;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -207,13 +207,13 @@ public class GuiKeyBinding extends GuiScreen
                 I18n.format("gui.done")));
 
         this.btnChange = new GuiButton(BTN_CHANGE, 0, 0, this.actionWidth, 20,
-                I18n.format("gui.keybinding.change"));
+                I18n.format("gui.betterkeybinding.change"));
         this.btnReset = new GuiButton(BTN_RESET, 0, 0, this.actionWidth, 20,
-                I18n.format("gui.keybinding.reset"));
+                I18n.format("gui.betterkeybinding.reset"));
         this.btnBack = new GuiButton(BTN_BACK, 0, 0, this.actionWidth, 20,
-                I18n.format("gui.keybinding.search.back"));
+                I18n.format("gui.betterkeybinding.search.back"));
         this.btnCapture = new GuiButton(BTN_CAPTURE, 0, 0, CAPTURE_WIDTH, 20,
-                I18n.format("gui.keybinding.search.capture"));
+                I18n.format("gui.betterkeybinding.search.capture"));
 
         this.buttonList.add(this.btnChange);
         this.buttonList.add(this.btnReset);
@@ -356,7 +356,7 @@ public class GuiKeyBinding extends GuiScreen
             if (this.bindingPane.isEmpty())
             {
                 this.drawCenteredString(this.fontRenderer,
-                        I18n.format("gui.keybinding.search.empty", this.appliedKeyQuery),
+                        I18n.format("gui.betterkeybinding.search.empty", this.appliedKeyQuery),
                         (this.detailLeft + this.detailRight) / 2,
                         (this.paneTop + this.paneBottom) / 2, 0x707070);
             }
@@ -375,7 +375,7 @@ public class GuiKeyBinding extends GuiScreen
                     this.detailLeft + 5, this.paneTop + 6, 0xFFFFFF);
 
             this.drawSearchField(this.modFilter, this.modFieldX, this.modFieldY,
-                    I18n.format("gui.keybinding.filter.mod"));
+                    I18n.format("gui.betterkeybinding.filter.mod"));
 
             this.drawRect(this.listLeft + 1, headerLine, this.listRight - 1, headerLine + 1, 0x50FFFFFF);
             this.drawRect(this.detailLeft + 1, headerLine, this.detailRight - 1, headerLine + 1, 0x50FFFFFF);
@@ -389,8 +389,8 @@ public class GuiKeyBinding extends GuiScreen
             if (this.bindingPane.isEmpty())
             {
                 String hint = this.selectedSource == null
-                        ? I18n.format("gui.keybinding.hint")
-                        : I18n.format("gui.keybinding.list.empty");
+                        ? I18n.format("gui.betterkeybinding.hint")
+                        : I18n.format("gui.betterkeybinding.list.empty");
 
                 this.drawCenteredString(this.fontRenderer, hint,
                         (this.detailLeft + this.detailRight) / 2,
@@ -399,7 +399,7 @@ public class GuiKeyBinding extends GuiScreen
 
             if (this.sourcePane.isEmpty() && !this.modQuery.trim().isEmpty())
             {
-                this.drawCenteredString(this.fontRenderer, I18n.format("gui.keybinding.filter.empty"),
+                this.drawCenteredString(this.fontRenderer, I18n.format("gui.betterkeybinding.filter.empty"),
                         (this.listLeft + this.listRight) / 2,
                         (this.paneTop + this.paneBottom) / 2, 0x707070);
             }
@@ -412,7 +412,7 @@ public class GuiKeyBinding extends GuiScreen
     /** 顶部工具栏：标题靠左，全局按键搜索靠右；不随搜索模式变化。 */
     private void drawToolbar()
     {
-        String label = I18n.format("gui.keybinding.search.key");
+        String label = I18n.format("gui.betterkeybinding.search.key");
         int labelWidth = this.fontRenderer.getStringWidth(label);
         int labelX = this.keyFieldX - 4 - labelWidth;
 
@@ -420,7 +420,7 @@ public class GuiKeyBinding extends GuiScreen
 
         if (titleMax > 24)
         {
-            this.drawString(this.fontRenderer, this.fit(I18n.format("gui.keybinding.title"), titleMax),
+            this.drawString(this.fontRenderer, this.fit(I18n.format("gui.betterkeybinding.title"), titleMax),
                     12, 16, 0xFFFFFF);
         }
 
@@ -434,7 +434,7 @@ public class GuiKeyBinding extends GuiScreen
                 this.keyFieldX + this.keyFieldW, this.keyFieldY + FIELD_HEIGHT + 1, 0x50FFFFFF);
 
         this.drawSearchField(this.keySearch, this.keyFieldX, this.keyFieldY,
-                I18n.format("gui.keybinding.search.hint"));
+                I18n.format("gui.betterkeybinding.search.hint"));
     }
 
     /** 输入框自己不画底，靠面板底衬；空且未聚焦时补一行占位提示。 */
@@ -603,7 +603,7 @@ public class GuiKeyBinding extends GuiScreen
             boolean capturing = binding == this.pending;
 
             String keyName = capturing
-                    ? "> " + I18n.format("gui.keybinding.presskey") + " <"
+                    ? "> " + I18n.format("gui.betterkeybinding.presskey") + " <"
                     : KeyText.display(binding);
 
             String label = I18n.format(binding.getKeyDescription());
@@ -681,7 +681,7 @@ public class GuiKeyBinding extends GuiScreen
 
                     if (ref.binding == this.pending)
                     {
-                        String capturing = "> " + I18n.format("gui.keybinding.presskey") + " <";
+                        String capturing = "> " + I18n.format("gui.betterkeybinding.presskey") + " <";
                         this.bindingRows.add(ScrollPane.Row.item(label, capturing, indent,
                                 ref.binding, 0xFFFF55));
                     }
@@ -863,7 +863,7 @@ public class GuiKeyBinding extends GuiScreen
         // 搜索状态下改了键，这一行可能已经不再匹配：消失是正确行为，给一行提示解释一下
         if (wasListed && this.selectedBinding == null && changed != null)
         {
-            this.showStatus(I18n.format("gui.keybinding.search.moved", KeyText.display(changed)));
+            this.showStatus(I18n.format("gui.betterkeybinding.search.moved", KeyText.display(changed)));
         }
     }
 
@@ -1079,8 +1079,8 @@ public class GuiKeyBinding extends GuiScreen
         {
             this.btnChange.enabled = hasSelection && idle;
             this.btnChange.displayString = this.pending != null
-                    ? I18n.format("gui.keybinding.presskey")
-                    : I18n.format("gui.keybinding.change");
+                    ? I18n.format("gui.betterkeybinding.presskey")
+                    : I18n.format("gui.betterkeybinding.change");
         }
 
         if (this.btnReset != null)
@@ -1092,8 +1092,8 @@ public class GuiKeyBinding extends GuiScreen
         {
             this.btnCapture.enabled = idle;
             this.btnCapture.displayString = this.capturingSearchKey
-                    ? I18n.format("gui.keybinding.search.capturing")
-                    : I18n.format("gui.keybinding.search.capture");
+                    ? I18n.format("gui.betterkeybinding.search.capturing")
+                    : I18n.format("gui.betterkeybinding.search.capture");
         }
     }
 
@@ -1118,7 +1118,7 @@ public class GuiKeyBinding extends GuiScreen
 
     private String leftTitle()
     {
-        String base = I18n.format("gui.keybinding.pane.left");
+        String base = I18n.format("gui.betterkeybinding.pane.left");
 
         if (this.modQuery.trim().isEmpty())
         {
@@ -1132,9 +1132,9 @@ public class GuiKeyBinding extends GuiScreen
     {
         if (this.keySearchActive)
         {
-            String title = I18n.format("gui.keybinding.search.results")
+            String title = I18n.format("gui.betterkeybinding.search.results")
                     + " · " + this.appliedKeyQuery
-                    + " · " + I18n.format("gui.keybinding.search.count", this.keyResultCount);
+                    + " · " + I18n.format("gui.betterkeybinding.search.count", this.keyResultCount);
 
             if (this.statusText != null && System.currentTimeMillis() < this.statusExpiry)
             {
@@ -1146,7 +1146,7 @@ public class GuiKeyBinding extends GuiScreen
 
         if (this.selectedSource == null)
         {
-            return I18n.format("gui.keybinding.pane.right");
+            return I18n.format("gui.betterkeybinding.pane.right");
         }
 
         if (this.selectedCategory == null)

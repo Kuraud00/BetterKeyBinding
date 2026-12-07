@@ -1,6 +1,6 @@
-package com.kura.keybinding;
+package com.kura.betterkeybinding;
 
-import com.kura.keybinding.proxy.CommonProxy;
+import com.kura.betterkeybinding.proxy.CommonProxy;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
@@ -12,15 +12,15 @@ import org.apache.logging.log4j.Logger;
         name = BetterKeyBinding.NAME,
         version = BetterKeyBinding.VERSION,
         useMetadata = true,
-        guiFactory = "com.kura.keybinding.client.gui.KeyBindingGuiFactory")
+        guiFactory = "com.kura.betterkeybinding.client.gui.KeyBindingGuiFactory")
 public class BetterKeyBinding
 {
-    public static final String MODID = "keybinding";
+    public static final String MODID = "betterkeybinding";
     public static final String NAME = "Better Key Binding";
     public static final String VERSION = "1.0";
 
-    @SidedProxy(clientSide = "com.kura.keybinding.proxy.ClientProxy",
-            serverSide = "com.kura.keybinding.proxy.CommonProxy")
+    @SidedProxy(clientSide = "com.kura.betterkeybinding.proxy.ClientProxy",
+            serverSide = "com.kura.betterkeybinding.proxy.CommonProxy")
     public static CommonProxy proxy;
 
     private static Logger logger;

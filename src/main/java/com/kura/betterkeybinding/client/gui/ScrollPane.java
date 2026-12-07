@@ -1,4 +1,4 @@
-package com.kura.keybinding.client.gui;
+package com.kura.betterkeybinding.client.gui;
 
 import java.util.ArrayList;
 import java.util.List;

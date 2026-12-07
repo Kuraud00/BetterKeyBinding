@@ -1,6 +1,6 @@
-package com.kura.keybinding.proxy;
+package com.kura.betterkeybinding.proxy;
 
-import com.kura.keybinding.client.OptionsEntryHook;
+import com.kura.betterkeybinding.client.OptionsEntryHook;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;

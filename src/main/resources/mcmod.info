@@ -1,6 +1,6 @@
 [
 {
-  "modid": "keybinding",
+  "modid": "betterkeybinding",
   "name": "Better Key Binding",
   "description": "A Key Binding Assistant Mod.",
   "version": "${version}",

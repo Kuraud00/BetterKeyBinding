@@ -1,6 +1,6 @@
-package com.kura.keybinding.client;
+package com.kura.betterkeybinding.client;
 
-import com.kura.keybinding.client.gui.GuiKeyBinding;
+import com.kura.betterkeybinding.client.gui.GuiKeyBinding;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiOptions;
@@ -62,7 +62,7 @@ public final class OptionsEntryHook
         int y = gui.height / 6 + 138;
 
         event.getButtonList().add(new GuiButton(BUTTON_ID, x, y, 150, 20,
-                I18n.format("gui.keybinding.open")));
+                I18n.format("gui.betterkeybinding.open")));
     }
 
     /**
