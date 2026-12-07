@@ -1,0 +1,16 @@
+[
+{
+  "modid": "keybinding",
+  "name": "Better Key Binding",
+  "description": "A Key Binding Assistant Mod.",
+  "version": "${version}",
+  "mcversion": "${mcversion}",
+  "url": "",
+  "updateUrl": "",
+  "authorList": ["Kuraud00"],
+  "credits": "",
+  "logoFile": "",
+  "screenshots": [],
+  "dependencies": []
+}
+]

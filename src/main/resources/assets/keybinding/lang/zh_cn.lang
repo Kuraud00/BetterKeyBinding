@@ -1,0 +1,6 @@
+gui.keybinding.open=按键绑定助手…
+gui.keybinding.title=按键绑定助手
+gui.keybinding.pane.left=按键绑定
+gui.keybinding.pane.right=详情
+gui.keybinding.list.empty=（空）
+gui.keybinding.hint=在左侧选择一个按键绑定

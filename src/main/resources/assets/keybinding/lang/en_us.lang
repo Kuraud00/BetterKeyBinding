@@ -1,0 +1,6 @@
+gui.keybinding.open=Key Binding Helper...
+gui.keybinding.title=Key Binding Helper
+gui.keybinding.pane.left=Bindings
+gui.keybinding.pane.right=Details
+gui.keybinding.list.empty=(empty)
+gui.keybinding.hint=Select a binding on the left.
