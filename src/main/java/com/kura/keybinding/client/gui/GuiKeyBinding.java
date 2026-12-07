@@ -400,12 +400,21 @@ public class GuiKeyBinding extends GuiScreen
                     ? "> " + I18n.format("gui.keybinding.presskey") + " <"
                     : GameSettings.getKeyDisplayString(binding.getKeyCode());
 
-            int color = capturing
-                    ? 0xFFFF55
-                    : (conflicts.contains(binding) ? 0xFF5555 : ScrollPane.DEFAULT_DETAIL_COLOR);
+            String label = I18n.format(binding.getKeyDescription());
 
-            this.bindingRows.add(ScrollPane.Row.item(
-                    I18n.format(binding.getKeyDescription()), keyName, 0, binding, color));
+            if (capturing)
+            {
+                this.bindingRows.add(ScrollPane.Row.item(label, keyName, 0, binding, 0xFFFF55));
+            }
+            else if (conflicts.contains(binding))
+            {
+                // 冲突行：整行底色 + 左侧红条，比只改键名颜色显眼
+                this.bindingRows.add(ScrollPane.Row.warning(label, keyName, 0, binding));
+            }
+            else
+            {
+                this.bindingRows.add(ScrollPane.Row.item(label, keyName, 0, binding));
+            }
         }
     }
 

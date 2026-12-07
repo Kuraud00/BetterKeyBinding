@@ -29,23 +29,31 @@ public class ScrollPane
     /** 右侧附加文字的默认颜色（键名用的暖黄）。 */
     public static final int DEFAULT_DETAIL_COLOR = 0xF0D060;
 
+    /** 冲突行的底色与左侧色条。 */
+    private static final int WARNING_FILL = 0x3CFF4444;
+    private static final int WARNING_BAR = 0xFFFF4A4A;
+    private static final int WARNING_LABEL = 0xFFD2D2;
+    private static final int WARNING_DETAIL = 0xFF5555;
+
     /** 一行。 */
     public static final class Row
     {
         public final String label;
         public final String detail;
         public final boolean header;
+        public final boolean warning;
         public final int indent;
         public final int marker;
         public final int detailColor;
         public final Object tag;
 
-        private Row(String label, String detail, boolean header, int indent, int marker,
-                int detailColor, Object tag)
+        private Row(String label, String detail, boolean header, boolean warning, int indent,
+                int marker, int detailColor, Object tag)
         {
             this.label = label;
             this.detail = detail;
             this.header = header;
+            this.warning = warning;
             this.indent = indent;
             this.marker = marker;
             this.detailColor = detailColor;
@@ -55,26 +63,32 @@ public class ScrollPane
         /** 普通条目；detail 为 null 表示不画右侧文字。 */
         public static Row item(String label, String detail, int indent, Object tag)
         {
-            return new Row(label, detail, false, indent, MARKER_NONE, DEFAULT_DETAIL_COLOR, tag);
+            return new Row(label, detail, false, false, indent, MARKER_NONE, DEFAULT_DETAIL_COLOR, tag);
         }
 
-        /** 普通条目，可指定右侧文字颜色（冲突标红、捕获中变亮都靠它）。 */
+        /** 普通条目，可指定右侧文字颜色（捕获中变成黄色）。 */
         public static Row item(String label, String detail, int indent, Object tag, int detailColor)
         {
-            return new Row(label, detail, false, indent, MARKER_NONE, detailColor, tag);
+            return new Row(label, detail, false, false, indent, MARKER_NONE, detailColor, tag);
+        }
+
+        /** 冲突条目：整行底色 + 左侧红条 + 文字泛红，比只改键名颜色显眼得多。 */
+        public static Row warning(String label, String detail, int indent, Object tag)
+        {
+            return new Row(label, detail, false, true, indent, MARKER_NONE, WARNING_DETAIL, tag);
         }
 
         /** 可展开/收起的条目：行首多画一个小三角，文字右移让位。 */
         public static Row node(String label, String detail, int indent, boolean expanded, Object tag)
         {
-            return new Row(label, detail, false, indent,
+            return new Row(label, detail, false, false, indent,
                     expanded ? MARKER_EXPANDED : MARKER_COLLAPSED, DEFAULT_DETAIL_COLOR, tag);
         }
 
         /** 分组标题：不可点、不带 tag。 */
         public static Row header(String label)
         {
-            return new Row(label, null, true, 0, MARKER_NONE, DEFAULT_DETAIL_COLOR, null);
+            return new Row(label, null, true, false, 0, MARKER_NONE, DEFAULT_DETAIL_COLOR, null);
         }
 
         public boolean isHeader()
@@ -216,6 +230,11 @@ public class ScrollPane
 
             int bottom = top + this.rowHeight - 1;
 
+            if (row.warning)
+            {
+                Gui.drawRect(this.x + 1, top, this.x + this.width - 1, bottom, WARNING_FILL);
+            }
+
             if (index == this.selected)
             {
                 Gui.drawRect(this.x + 1, top, this.x + this.width - 1, bottom, 0x60FFFFFF);
@@ -223,6 +242,12 @@ public class ScrollPane
             else if (index == this.hovered)
             {
                 Gui.drawRect(this.x + 1, top, this.x + this.width - 1, bottom, 0x28FFFFFF);
+            }
+
+            // 左侧色条画在选中/悬停蒙版之上，保证任何状态下都能一眼看到
+            if (row.warning)
+            {
+                Gui.drawRect(this.x + 1, top, this.x + 4, bottom, WARNING_BAR);
             }
 
             String detail = row.detail == null ? "" : row.detail;
@@ -238,7 +263,9 @@ public class ScrollPane
                 labelWidth -= 8;
             }
 
-            int color = index == this.selected ? 0xFFFFFF : (row.indent > 0 ? 0xA8A8A8 : 0xC8C8C8);
+            int color = row.warning
+                    ? WARNING_LABEL
+                    : (index == this.selected ? 0xFFFFFF : (row.indent > 0 ? 0xA8A8A8 : 0xC8C8C8));
 
             font.drawString(this.fit(font, row.label, labelWidth), textX, top + 5, color);
 
