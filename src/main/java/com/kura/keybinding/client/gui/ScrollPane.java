@@ -88,7 +88,13 @@ public class ScrollPane
         /** 分组标题：不可点、不带 tag。 */
         public static Row header(String label)
         {
-            return new Row(label, null, true, false, 0, MARKER_NONE, DEFAULT_DETAIL_COLOR, null);
+            return header(label, 0);
+        }
+
+        /** 分组标题，可缩进（搜索结果里的二级分类标题用）。 */
+        public static Row header(String label, int indent)
+        {
+            return new Row(label, null, true, false, indent, MARKER_NONE, DEFAULT_DETAIL_COLOR, null);
         }
 
         public boolean isHeader()
@@ -222,8 +228,8 @@ public class ScrollPane
 
             if (row.isHeader())
             {
-                font.drawString(row.label, this.x + 5, top + 5, 0xFFD080);
-                Gui.drawRect(this.x + 4, top + this.rowHeight - 3,
+                font.drawString(row.label, this.x + 5 + row.indent, top + 5, 0xFFD080);
+                Gui.drawRect(this.x + 4 + row.indent, top + this.rowHeight - 3,
                         this.x + this.width - 4, top + this.rowHeight - 2, 0x40FFFFFF);
                 continue;
             }
